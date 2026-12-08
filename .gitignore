@@ -1,0 +1,7 @@
+FITS/
+Images/
+logs/
+*.tgz
+kstarsrc*
+.env
+.obsidian/workspace*.json

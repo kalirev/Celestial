@@ -1,0 +1,51 @@
+# Edit this file to add satellites
+# Each line is a group of satellites
+#
+# Format :
+# Group Name;local_filename;url
+# * Group Name : This is the name of the group which will be used in KStars
+# * local_filename : This is the name of the file used to store TLE data
+# * url : The url where the TLE data file can be retrieved (you can leave this field blank, in this case, KStars will not update the file)
+#
+International Space Station;iss.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle
+Brightest;visual.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle
+#FENGYUN 1C Debris;fengyun-1c-debris.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=1999-025&FORMAT=tle
+#IRIDIUM 33 Debris;iridium-33-debris.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=tle
+#COSMOS 2251 Debris;cosmos-2251-debris.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=tle
+Weather;weather.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=tle
+NOAA;noaa.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=noaa&FORMAT=tle
+GOES;goes.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=goes&FORMAT=tle
+Earth Resources;resource.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=tle
+Search & Rescue (SARSAT);sarsat.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=sarsat&FORMAT=tle
+Disaster Monitoring;dmc.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=dmc&FORMAT=tle
+Tracking and Data Relay Satellite System (TDRSS);tdrss.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=tdrss&FORMAT=tle
+Geostationary;geo.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle
+Intelsat;intelsat.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=intelsat&FORMAT=tle
+Gorizont;gorizont.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=gorizont&FORMAT=tle
+Raduga;raduga.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=raduga&FORMAT=tle
+Molniya;molniya.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=molniya&FORMAT=tle
+Iridium;iridium.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium&FORMAT=tle
+Orbcomm;orbcomm.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=orbcomm&FORMAT=tle
+Globalstar;globalstar.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=globalstar&FORMAT=tle
+Amateur Radio;amateur.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle
+Experimental;x-comm.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=x-comm&FORMAT=tle
+Other;other-comm.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=other-comm&FORMAT=tle
+GPS Operational;gps-ops.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=tle
+Glonass Operational;glo-ops.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=glo-ops&FORMAT=tle
+Galileo;galileo.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=tle
+Satellite-Based Augmentation System (WAAS/EGNOS/MSAS);sbas.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=sbas&FORMAT=tle
+Navy Navigation Satellite System (NNSS);nnss.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=nnss&FORMAT=tle
+Russian LEO Navigation;musson.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=musson&FORMAT=tle
+Space & Earth Science;science.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=science&FORMAT=tle
+Geodetic;geodetic.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=geodetic&FORMAT=tle
+Engineering;engineering.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=engineering&FORMAT=tle
+Education;education.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=education&FORMAT=tle
+Miscellaneous Military;military.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=military&FORMAT=tle
+Radar Calibration;radar.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=radar&FORMAT=tle
+CubeSats;cubesats.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=cubesat&FORMAT=tle
+Other Miscellaneous;other.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=other&FORMAT=tle
+Supplemental GPS;gps.tle;https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=gps&FORMAT=tle
+Supplemental GLONASS;glonass.tle;https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=glonass&FORMAT=tle
+Supplemental METEOSAT;meteosat.tle;https://celestrak.org/NORAD/elements/gp.php?GROUP=meteosat&FORMAT=tle
+Supplemental INTELSAT;intelsat.tle;https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=intelsat&FORMAT=tle
+Supplemental ORBCOMM;orbcomm.tle;https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=orbcomm&FORMAT=tle
