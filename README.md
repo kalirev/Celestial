@@ -71,6 +71,7 @@ ln -sf ~/Celestial/config/satellites.dat ~/.local/share/kstars/satellites.dat
 | [Field ops](docs/field-ops.md) | Which tool for which job, failure ladder, offline AI |
 | [Controls](docs/controls.md) | Laptop, gamepad and Stellarium controls, speeds, tracking, session run order |
 | [Build log #1](docs/build-log-01.md) | First two days: timeline, every problem hit and how it was fixed |
+| [Build log #2](docs/build-log-02.md) | Building a field-ready rig: SV305C driver from source, full configuration, and the Joshua Tree night root-caused from the Ekos logs |
 | [Sources](docs/sources.md) | References used |
 
 ## Roadmap
@@ -81,4 +82,6 @@ ln -sf ~/Celestial/config/satellites.dat ~/.local/share/kstars/satellites.dat
 - [ ] `skyctl` CLI: `status`, `goto jupiter`, `tonight`, `stop`
 - [ ] SkyScanner: live space-activity feeds → scored for this scope and sky → auto-point
 - [ ] Observing agent: plans the night, slews, verifies, narrates
+- [x] Camera on Linux: SV305C with a hand-built INDI driver, fully configured (v0.2.0)
+- [ ] Daytime camera focus mark; one plate-solved, framed star at home
 - [ ] Camera phase: plate solving, learned backlash model for a cheap mount
