@@ -6,3 +6,14 @@ kstarsrc*
 .env
 .obsidian/workspace*.json
 config/indi-backup/
+
+# tools and model working files (added with v0.3.0)
+__pycache__/
+*.pyc
+.venv/
+*.bak-*
+model/data/
+model/runs/
+model/models/
+*.gguf
+*.safetensors
