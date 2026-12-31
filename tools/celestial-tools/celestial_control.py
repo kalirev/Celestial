@@ -3238,10 +3238,45 @@ def build_server(rig=None):
 
     @mcp.tool(**rw)
     def center_and_track(target: str = "", ra_hours: float | None = None, dec_deg: float | None = None,
-                         solve: bool = True) -> dict:
-        """goto + tracking on + plate-solve and re-center (solve=true). Use for 'center and track X'."""
-        r = safe(R.center_and_track, target, ra_hours, dec_deg, solve)
-        return _auto_apply(r, target)
+                         solve: bool = True, verify: bool = True) -> dict:
+        """goto + tracking on + plate-solve and re-center (solve=true). Use for 'center and track X'.
+        Then (verify=true, camera connected) takes a frame and confirms the target: shortens the exposure if it is
+        overexposed or runs autofocus if it is soft, at most 2 fixes. Never moves the mount for this."""
+        r = _auto_apply(safe(R.center_and_track, target, ra_hours, dec_deg, solve), target)
+        return _visual_confirm(r, target, verify)
+
+    def _visual_confirm(r, target, verify):
+        """closed-loop frame check after a successful acquisition (CELESTIAL_VISUAL_GATE=0 turns it off)"""
+        if not (verify and target and isinstance(r, dict)) or os.environ.get("CELESTIAL_VISUAL_GATE", "1") == "0":
+            return r
+        if r.get("result") not in ("on target", "centered", "on target, tracking", "on target (not plate-solved)"):
+            return r
+        try:
+            import visual_gate as vg
+            v = vg.acquire_confirm(R, safe, target)
+        except Exception as e:   # noqa: BLE001  the gate must never turn a good acquisition into a crash
+            v = {"result": "error", "error": f"{type(e).__name__}: {e}", "say": ""}
+        r["visual_confirm"] = v
+        if v.get("say"):
+            r["say"] = (r.get("say") or add_say("center_and_track", dict(r)).get("say", "")).rstrip() + " " + v["say"]
+        return r
+
+    @mcp.tool(**ro)
+    def verify_frame(fits_path: str, target: str = "", expected_fov_arcmin: float | None = None,
+                     altitude_deg: float | None = None, moon_separation_deg: float | None = None,
+                     vlm_url: str = "") -> dict:
+        """Check one FITS frame: target visible, exposure (SNR, clipping) and focus, measured; optionally also asks
+        a vision model (vlm_url, else CELESTIAL_VLM_URL). Falls back to the measured verdict if the model is offline.
+        Reports verdict ON_TARGET/OVEREXPOSED/UNDEREXPOSED/DEFOCUSED/TRAILED/OFF_TARGET/EMPTY and the action."""
+        import visual_gate as vg
+
+        def run():
+            meta = vg.target_meta_for(R, target) if target else {}
+            meta.update({k: v for k, v in (("expected_fov_arcmin", expected_fov_arcmin), ("altitude_deg", altitude_deg),
+                                           ("moon_separation_deg", moon_separation_deg)) if v is not None})
+            return vg.verify_frame(fits_path, meta, vlm_url or os.environ.get("CELESTIAL_VLM_URL", vg.DEFAULT_VLM_URL))
+        run.__name__ = "verify_frame"
+        return safe(run)
 
     def _auto_apply(r, target):
         """after a successful goto to a NAMED target, set the camera/mount for it (CELESTIAL_AUTO_APPLY=0 turns off)"""

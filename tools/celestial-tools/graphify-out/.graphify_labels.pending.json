@@ -1,0 +1,17 @@
+{
+  "7": "Rig",
+  "8": "._record_one",
+  "12": "._restore_limits",
+  "14": ".unwind_cables",
+  "15": "visual_gate.py",
+  "16": ".devices",
+  "17": "verify_frame",
+  "18": "_selftest",
+  "20": "test_visual_gate.py",
+  "21": "stage1",
+  "22": "frame_png_b64",
+  "23": "AutofocusFakeBus",
+  "24": "ExposureFakeBus",
+  "25": "RigError",
+  "26": "verify_frame"
+}
