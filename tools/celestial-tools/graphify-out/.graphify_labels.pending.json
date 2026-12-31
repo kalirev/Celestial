@@ -1,8 +1,10 @@
 {
-  "7": "Rig",
-  "8": "._record_one",
-  "12": "._restore_limits",
-  "14": ".unwind_cables",
+  "5": "Applier",
+  "6": "FakeBus",
+  "7": ".find_target",
+  "8": "RigError",
+  "12": "rig_profiles.py",
+  "14": ".__init__",
   "15": "visual_gate.py",
   "16": ".devices",
   "17": "verify_frame",
@@ -12,6 +14,13 @@
   "22": "frame_png_b64",
   "23": "AutofocusFakeBus",
   "24": "ExposureFakeBus",
-  "25": "RigError",
-  "26": "verify_frame"
+  "25": ".apply_settings",
+  "26": "verify_frame",
+  "27": "session_engine.py",
+  "28": "test_session_engine.py",
+  "29": "test_b_happy_path_stack",
+  "30": ".__init__",
+  "31": ".stack",
+  "32": "AltitudeFakeBus",
+  "33": "test_d_cloud_abort_preserves_partial_stack"
 }

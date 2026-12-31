@@ -24,9 +24,9 @@
     "semantic_hash": "3d8e0f459d29ebe584fb9aa818217abe"
   },
   "celestial_control.py": {
-    "mtime": 1798705021.735373,
-    "seen": 1798705653.0435274,
-    "ast_hash": "d47e0c57058d446277de8dc914d99029",
+    "mtime": 1798754564.5493424,
+    "seen": 1798755415.6541457,
+    "ast_hash": "43b1a65ec682c6eff0b226a088bfc68c",
     "semantic_hash": ""
   },
   "celestial_debug.py": {
@@ -90,9 +90,9 @@
     "semantic_hash": "1b89f4eb9d440421d3ccb7320c980d0e"
   },
   "tests/test_home.py": {
-    "mtime": 1798705551.268987,
-    "seen": 1798705653.0435412,
-    "ast_hash": "9fa0a95c3f0a405cd03bd7c6b7eb199b",
+    "mtime": 1798754564.5493424,
+    "seen": 1798755415.6541607,
+    "ast_hash": "914c7a398067298121a80b421d9f8d8c",
     "semantic_hash": ""
   },
   "tests/test_phase0.py": {
@@ -108,14 +108,14 @@
     "semantic_hash": "eabbb40d18b257666abd0063078ffdc4"
   },
   "tests/test_visual_gate.py": {
-    "mtime": 1798705972.9819946,
-    "seen": 1798705991.0279758,
+    "mtime": 1798706128.3935418,
+    "seen": 1798755415.6541657,
     "ast_hash": "79a173a5738f6a6e741d14b9d6df6d19",
     "semantic_hash": ""
   },
   "visual_gate.py": {
-    "mtime": 1798705957.3129618,
-    "seen": 1798705991.027979,
+    "mtime": 1798706128.3935418,
+    "seen": 1798755415.6541667,
     "ast_hash": "3050c87ad6d855816761808b177f77e5",
     "semantic_hash": ""
   },
@@ -123,6 +123,30 @@
     "mtime": 1798699744.8982842,
     "seen": 1798705653.0435522,
     "ast_hash": "e777ef4558c9d4cc036484e37389b562",
+    "semantic_hash": ""
+  },
+  "rig_profiles.py": {
+    "mtime": 1798755307.8445323,
+    "seen": 1798755415.6541538,
+    "ast_hash": "65e22365d4f37efee2f6cfb1ecaf07c9",
+    "semantic_hash": ""
+  },
+  "session_engine.py": {
+    "mtime": 1798754564.5493424,
+    "seen": 1798755415.6541553,
+    "ast_hash": "7189c730f762282dcdd8c3ccf154f51d",
+    "semantic_hash": ""
+  },
+  "tests/test_optical_profiles.py": {
+    "mtime": 1798755334.6265163,
+    "seen": 1798755415.6541617,
+    "ast_hash": "2c7e8eee833b18a72b49b46865cc57aa",
+    "semantic_hash": ""
+  },
+  "tests/test_session_engine.py": {
+    "mtime": 1798750056.9356585,
+    "seen": 1798755415.6541636,
+    "ast_hash": "22514e25f70bef8f26f3b48215c1a165",
     "semantic_hash": ""
   }
 }

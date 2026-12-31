@@ -4,8 +4,6 @@
   "2": "build_server",
   "3": "celestial_debug.py",
   "4": "astro_tools.py",
-  "5": ".apply_settings",
-  "6": "FakeBus",
   "9": "_register_equipment_tools",
   "10": "celestial_stack.py",
   "11": ".mount_state",

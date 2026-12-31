@@ -13,6 +13,7 @@ import celestial_plan as cp
 import celestial_tools as ct
 import celestial_stack as cs
 import visual_gate as vg
+import rig_profiles as rp
 
 import numpy as np
 
@@ -31,10 +32,11 @@ def _altaz_now(target, bus):
 
 
 def _field_rotation_cap(target, bus):
-    """Max sub-exposure (seconds) before field rotation smears a corner pixel."""
+    """Max sub-exposure (seconds) before field rotation smears a corner pixel.
+    Uses the active optical profile's sensor geometry."""
     alt, az = _altaz_now(target, bus)
     lat = ct.SITES[ct.DEFAULT_SITE][0]
-    return cp.field_rotation_max_s(lat, alt, az)
+    return rp.field_rotation_max_s(lat, alt, az)
 
 
 def _is_planetary(target):
@@ -43,9 +45,13 @@ def _is_planetary(target):
 
 
 def _pick_sub_exposure(target, bus, user_sub):
-    """Choose sub-exposure, respecting field rotation and object type."""
+    """Choose sub-exposure, respecting field rotation, object type, and profile exposure cap."""
     cap = _field_rotation_cap(target, bus)
     capped = None
+    prof = rp.active_profile()
+    profile_cap = prof.get("exposure_cap_s")
+    if profile_cap and profile_cap < cap:
+        cap = profile_cap
     if _is_planetary(target):
         default = PLANETARY_MAX_EXPOSURE_S
     else:
@@ -75,6 +81,32 @@ def _centroid(gray):
     if blob is None:
         return None
     return blob["x"], blob["y"]
+
+
+def _finder_centroid(R, safe, exposure_s=0.5):
+    """Try a quick capture+centroid on the SV105 finder camera for drift monitoring.
+    Returns (x, y) or None. Falls back cleanly if the finder is unavailable."""
+    if not rp.finder_available(R.bus):
+        return None
+    try:
+        finder_info = rp.finder_compute()
+        if not finder_info:
+            return None
+        devs = R.bus.call("/KStars/INDI", "org.kde.kstars.INDI", "getDevices") or []
+        finder_dev = None
+        for dev in devs:
+            if "SV105" in dev or "sv105" in dev.lower():
+                finder_dev = dev
+                break
+        if not finder_dev:
+            return None
+        cap = safe(R.capture, exposure_s, None, 1)
+        if cap.get("result") != "captured" or not cap.get("files"):
+            return None
+        gray = _read_fits_gray(cap["files"][0])
+        return _centroid(gray)
+    except Exception:
+        return None
 
 
 def _sharpness(gray):

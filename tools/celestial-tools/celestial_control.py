@@ -3525,6 +3525,45 @@ def build_server(rig=None):
                               max_consecutive_rejects, verify, output_dir,
                               _rig=R, _safe=safe)
 
+    @mcp.tool(**rw)
+    def set_optical_profile(profile: str) -> dict:
+        """Switch the active optical profile: wide_dso (0.5x reducer, 250mm f/2.2), native_dso (prime focus,
+        500mm f/4.4), or planetary_3x (3x Barlow, 1500mm f/13.2). Updates focal length, FOV, pixel scale,
+        field-rotation exposure cap, and INDI TELESCOPE_INFO if connected. Reports the new profile's numbers."""
+        import rig_profiles as rp
+
+        def _switch():
+            prof = rp.set_active(profile)
+            dev = R.devices()
+            cam = dev.get("camera")
+            if cam:
+                try:
+                    R.bus.call(P_INDI, I_INDI, "setNumber", "sssd",
+                               cam, "SCOPE_INFO", "FOCAL_LENGTH", float(prof["focal_mm"]))
+                    R.bus.call(P_INDI, I_INDI, "sendProperty", "ss", cam, "SCOPE_INFO")
+                except (RigError, Exception):
+                    pass
+                try:
+                    R.bus.call(P_INDI, I_INDI, "setNumber", "sssd",
+                               cam, "TELESCOPE_INFO", "TELESCOPE_FOCAL_LENGTH", float(prof["focal_mm"]))
+                    R.bus.call(P_INDI, I_INDI, "setNumber", "sssd",
+                               cam, "TELESCOPE_INFO", "TELESCOPE_APERTURE", float(prof["aperture_mm"]))
+                    R.bus.call(P_INDI, I_INDI, "sendProperty", "ss", cam, "TELESCOPE_INFO")
+                except (RigError, Exception):
+                    pass
+            finder = rp.finder_compute()
+            finder_connected = rp.finder_available(R.bus)
+            say = (f"Optical profile switched to {prof['label']}: {prof['focal_mm']}mm f/{prof['f_ratio']}, "
+                   f"{prof['pixel_scale_arcsec']}\"/px, FOV {prof['fov_deg'][0]}° × {prof['fov_deg'][1]}°.")
+            if prof.get("exposure_cap_s"):
+                say += f" Exposure capped at {prof['exposure_cap_s'] * 1000:g} ms for planetary."
+            if finder:
+                say += f" Finder ({finder['camera']}) is {'connected' if finder_connected else 'not connected'}."
+            return {"result": "switched", "profile": prof, "finder": finder,
+                    "finder_connected": finder_connected, "say": say}
+        _switch.__name__ = "set_optical_profile"
+        return safe(_switch)
+
     return mcp
 
 

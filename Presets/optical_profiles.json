@@ -1,0 +1,68 @@
+{
+  "telescope": {
+    "name": "Orion StarBlast 114",
+    "type": "Newtonian reflector",
+    "aperture_mm": 114,
+    "native_focal_mm": 500,
+    "native_f_ratio": 4.4,
+    "focuser": "rack-and-pinion manual",
+    "max_useful_magnification": 228
+  },
+  "main_camera": {
+    "name": "SVBONY SV305C",
+    "sensor": "IMX662",
+    "width_px": 1920,
+    "height_px": 1080,
+    "pixel_um": 2.9
+  },
+  "finder": {
+    "scope": {
+      "name": "SVBONY SV165",
+      "aperture_mm": 30,
+      "focal_mm": 120,
+      "f_ratio": 4.0
+    },
+    "camera": {
+      "name": "SVBONY SV105",
+      "width_px": 1280,
+      "height_px": 960,
+      "pixel_um": 3.75
+    }
+  },
+  "profiles": {
+    "wide_dso": {
+      "label": "Wide-field DSO (0.5x reducer)",
+      "optic": "0.5x focal reducer",
+      "focal_mm": 250,
+      "f_ratio": 2.2,
+      "defaults": {
+        "gain": 300,
+        "exposure_s": 5.0,
+        "bits": 16
+      }
+    },
+    "native_dso": {
+      "label": "Native prime focus",
+      "optic": "none",
+      "focal_mm": 500,
+      "f_ratio": 4.4,
+      "defaults": {
+        "gain": 250,
+        "exposure_s": 3.0,
+        "bits": 16
+      }
+    },
+    "planetary_3x": {
+      "label": "Planetary (SV137 3x Barlow)",
+      "optic": "SV137 3x Barlow",
+      "focal_mm": 1500,
+      "f_ratio": 13.2,
+      "exposure_cap_s": 0.010,
+      "defaults": {
+        "gain": 350,
+        "exposure_s": 0.005,
+        "bits": 8
+      }
+    }
+  }
+}
