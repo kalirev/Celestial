@@ -3510,6 +3510,21 @@ def build_server(rig=None):
         """Recent KStars/Ekos log lines (newest first). module: Ekos, Mount, Align, Capture, Focus. Use to diagnose failures."""
         return safe(R.read_logs, lines, module, contains)
 
+    @mcp.tool(**rw)
+    def run_session(target: str, total_integration_s: float = 120.0,
+                    sub_exposure_s: float | None = None, gain: int | None = None,
+                    sharpness_floor_ratio: float = 0.70, recenter_threshold_pct: float = 25.0,
+                    max_consecutive_rejects: int = 5, verify: bool = True,
+                    output_dir: str | None = None) -> dict:
+        """Drift-guarded live stacking session: closed-loop capture with lucky-frame rejection, automatic
+        recentering on drift, and live alignment+stacking. Alt-az field rotation caps the sub-exposure.
+        Aborts on altitude floor, cloud-out, or acquisition failure. Returns the stacked FITS and PNG."""
+        import session_engine as se
+        return se.run_session(target, total_integration_s, sub_exposure_s, gain,
+                              sharpness_floor_ratio, recenter_threshold_pct,
+                              max_consecutive_rejects, verify, output_dir,
+                              _rig=R, _safe=safe)
+
     return mcp
 
 

@@ -17,4 +17,4 @@ ok(r.goto("Vega")["result"] in ("on target",), "goto works after confirm")
 fb.session_id = "222:9"   # Start INDI again
 ok(r.goto("Vega")["result"] == "refused", "new INDI session -> asks again")
 srv = cc.build_server(r); t = {x.name for x in srv._tool_manager.list_tools()}
-ok("home_confirm" in t and "verify_frame" in t and len(t) == 39, f"{len(t)} MCP tools incl. home_confirm")
+ok("home_confirm" in t and "verify_frame" in t and "run_session" in t and len(t) == 40, f"{len(t)} MCP tools incl. home_confirm, run_session")
